@@ -36,7 +36,7 @@ No JavaScript was used — all layout, navigation, and responsiveness are handle
 
 ## Live Demo
 You can view the project here:  
-👉 https://mitchferg2016.github.io/fcc-technical-documentation-page-january-2026/
+👉 https://mitchferg2016.github.io/fcc-technical-documentation-page-january10-2026/
 
 ## Files Included
 - `index.html` — HTML structure for the technical documentation page
