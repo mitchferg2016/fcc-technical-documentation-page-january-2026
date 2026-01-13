@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux Ops Notes — Technical Docs</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav id="navbar">
+    <header>Linux Ops Notes</header>
+
+    <a class="nav-link" href="#Getting_Started">Getting Started</a>
+    <a class="nav-link" href="#Shell_Basics">Shell Basics</a>
+    <a class="nav-link" href="#Networking_Troubleshooting">Networking Troubleshooting</a>
+    <a class="nav-link" href="#Logs_and_Monitoring">Logs and Monitoring</a>
+    <a class="nav-link" href="#Automation_Workflows">Automation Workflows</a>
+  </nav>
+
+  <main id="main-doc">
+    <section class="main-section" id="Getting_Started">
+      <header>Getting Started</header>
+      <p>This page is a compact set of notes for everyday Linux operations and production support.</p>
+      <p>Use the navigation on the left to jump between topics and keep this as a quick reference.</p>
+      <p>Commands shown are safe defaults, but always validate in your environment.</p>
+      <code>whoami</code>
+      <code>uname -a</code>
+      <ul>
+        <li>Keep notes close to the commands you run.</li>
+        <li>Prefer repeatable steps over one-off fixes.</li>
+      </ul>
+    </section>
+
+    <section class="main-section" id="Shell_Basics">
+      <header>Shell Basics</header>
+      <p>The shell is your primary interface for inspecting systems and executing tasks quickly.</p>
+      <p>Learn a few core patterns: piping, redirects, quoting, and safe iteration.</p>
+      <p>When in doubt, print output first before running destructive operations.</p>
+      <code>ls -lah</code>
+      <code>grep -R "error" /var/log</code>
+      <ul>
+        <li>Use <strong>tab completion</strong> to reduce typos.</li>
+        <li>Use history search (Ctrl+R) to recall commands.</li>
+      </ul>
+    </section>
+
+    <section class="main-section" id="Networking_Troubleshooting">
+      <header>Networking Troubleshooting</header>
+      <p>Network issues often look like app issues, so start with basic connectivity checks.</p>
+      <p>Confirm DNS resolution, routes, and whether the service is actually listening.</p>
+      <p>If it’s intermittent, capture timestamps and correlate with logs/metrics.</p>
+      <code>ip a</code>
+      <ul>
+        <li>Test DNS: <em>dig</em> / <em>nslookup</em></li>
+        <li>Test ports: <em>nc</em> / <em>curl</em></li>
+        <li>Check routes: <em>ip route</em></li>
+      </ul>
+    </section>
+
+    <section class="main-section" id="Logs_and_Monitoring">
+      <header>Logs and Monitoring</header>
+      <p>Logs tell you what happened; metrics tell you how the system is behaving over time.</p>
+      <p>In production support, you’ll usually combine both to narrow down root cause.</p>
+      <p>Always note the timeframe, the host, and the exact error message for handovers.</p>
+      <code>journalctl -u nginx --since "1 hour ago"</code>
+      <ul>
+        <li>Start with the most recent errors and work backward.</li>
+        <li>Correlate spikes in latency with deployment or config changes.</li>
+      </ul>
+    </section>
+
+    <section class="main-section" id="Automation_Workflows">
+      <header>Automation Workflows</header>
+      <p>Automation reduces human error and makes system changes predictable and repeatable.</p>
+      <p>Infrastructure-as-code also improves reviews, rollbacks, and auditability.</p>
+      <p>Keep playbooks and pipelines small, testable, and well-documented.</p>
+      <code>terraform fmt -recursive</code>
+      <ul>
+        <li>Validate first: lint/format/test before apply/deploy.</li>
+        <li>Prefer idempotent changes and clear outputs.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
